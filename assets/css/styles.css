@@ -560,6 +560,8 @@ html[data-theme="dark"] .only-light, html:not([data-theme="dark"]) .only-dark { 
 }
 .edu-badge { width: 64px; height: 64px; flex: none; margin: -14px -6px -14px 0; }
 .edu h4 { margin: 4px 0 0; font-size: 17px; line-height: 1.35; font-weight: 700; text-wrap: pretty; }
+.edu-logo { margin-top: 14px; height: 72px; display: flex; align-items: center; }
+.edu-logo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; background: #FFFFFF; border-radius: 8px; padding: 4px; }
 .edu-org { margin: auto 0 0; padding-top: 8px; font-size: 14px; color: var(--muted); }
 
 /* ---------- Empresas ---------- */
@@ -700,3 +702,26 @@ html[data-theme="light"] .gantt-sec { --cl: 40%; }
 .g-hint { margin: 0; padding: 18px 4px 32px; color: var(--muted); font: 500 14px var(--mono); overflow: hidden; }
 .g-nav { position: absolute; right: 24px; bottom: 24px; z-index: 5; display: flex; gap: 8px; }
 .g-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer; }
+
+/* Logo dentro de la tarjeta en la vista Gantt (la columna del timeline no se ve ahí). */
+.g-sw .card-logo {
+  float: left; width: 48px; height: 48px; margin: 0 16px 8px 0; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--surface);
+}
+.card-logo .slot > img { background: #FFFFFF; }
+.logos .slot-ph { text-align: center; line-height: 1.15; }
+.logos .slot > img { border-radius: 8px; }
+.logos .slot > img.on-white { background: #FFFFFF; padding: 6px 8px; }
+
+/* Stack: resaltado de lo de mayor dominio */
+.chips li.core { background: var(--accent); color: var(--on); border-color: var(--accent); font-weight: 700; }
+.stack-key { display: flex; align-items: center; gap: 8px; }
+.key-dot { width: 12px; height: 12px; border-radius: 4px; background: var(--accent); flex: none; }
+
+/* Stack: tarjetas horizontales (título a la izquierda, etiquetas en una fila) */
+.skills-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.skill-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: center; padding: 18px 24px; }
+.skill-group h3 { margin: 0; }
+@media (min-width: 760px) { .skill-group { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; } }
+
+.about-body strong { color: var(--accent); font-weight: 700; }

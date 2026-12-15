@@ -181,6 +181,8 @@
     if (active) return; active = true;
     // mover las tarjetas reales a la pila (más reciente arriba)
     items.slice().reverse().forEach(function (d) {
+      var tl = d.li.querySelector('.tl-logo');
+      if (tl && !d.card.querySelector('.card-logo')) { var cl = tl.cloneNode(true); cl.className = 'card-logo'; d.card.insertBefore(cl, d.card.firstChild); }
       d.wrap = document.createElement('div'); d.wrap.className = 'g-sw'; d.wrap.appendChild(d.card); stack.appendChild(d.wrap);
     });
     section.classList.add('exp-gantt-on'); gs.hidden = false;
@@ -195,6 +197,7 @@
     if (!active) return; active = false; cancelAnimationFrame(raf);
     window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); mo.disconnect();
     items.forEach(function (d) {
+      var cl = d.card.querySelector('.card-logo'); if (cl) cl.remove();
       d.li.appendChild(d.card);
       d.card.style.opacity = ''; d.card.style.transform = ''; d.card.classList.remove('act');
       if (d.wrap && d.wrap.parentNode) d.wrap.parentNode.removeChild(d.wrap);

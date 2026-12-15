@@ -47,12 +47,12 @@
     }
     if (pairs.length) attrEls.push({ el: el, pairs: pairs });
   });
-  textEls.forEach(function (el) { el.setAttribute('data-es', el.textContent); });
+  textEls.forEach(function (el) { el.setAttribute('data-es', el.hasAttribute('data-rich') ? el.innerHTML : el.textContent); });
 
   function applyLang(next, persist) {
     lang = next === 'en' ? 'en' : 'es';
     var en = lang === 'en';
-    textEls.forEach(function (el) { el.textContent = en ? el.getAttribute('data-en') : el.getAttribute('data-es'); });
+    textEls.forEach(function (el) { var v = en ? el.getAttribute('data-en') : el.getAttribute('data-es'); if (el.hasAttribute('data-rich')) { el.innerHTML = v; } else { el.textContent = v; } });
     attrEls.forEach(function (item) {
       item.pairs.forEach(function (p) { item.el.setAttribute(p.attr, en ? p.en : p.es); });
     });
